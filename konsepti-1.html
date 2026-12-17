@@ -46,11 +46,11 @@ nav.main a:hover{color:var(--red)}
 .hero h1{font-size:clamp(38px,4.1vw,58px);margin:18px 0 22px}
 .hero h1 em{font-style:normal;color:var(--red)}
 .hero .ctas{display:flex;gap:14px;margin:32px 0 36px;flex-wrap:wrap}
-.hero-trust{display:flex;align-items:center;gap:18px;padding-top:26px;border-top:1px solid var(--line)}
-.faces{display:flex}
-.faces img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--paper);margin-left:-12px}
+.hero-trust{display:flex;align-items:center;gap:26px;padding-top:26px;border-top:1px solid var(--line)}
+.faces{display:flex;flex:none;padding:0 4px 0 0}
+.faces img{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--paper);margin-left:-10px}
 .faces img:first-child{margin-left:0}
-.hero-trust p{font-size:15px;color:var(--ink-2);line-height:1.45}
+.hero-trust p{flex:1;min-width:0;font-size:15px;color:var(--ink-2);line-height:1.45}
 .hero-trust strong{color:var(--ink)}
 .hero-media{position:relative}
 .hero-media .main{border-radius:28px;overflow:hidden;aspect-ratio:5/4.4;box-shadow:var(--shadow)}
@@ -59,8 +59,8 @@ nav.main a:hover{color:var(--red)}
 .float .ico{width:44px;height:44px;border-radius:12px;background:var(--sand);display:grid;place-items:center;color:var(--red);flex:none}
 .float .ico svg{width:22px;height:22px}
 .float b{display:block;font-size:15.5px}
-.f1{left:-36px;bottom:42px;max-width:300px}
-.f2{right:-18px;top:34px;max-width:250px}
+.f1{left:-36px;bottom:24px;max-width:290px}
+.f2{right:-18px;top:26px;max-width:250px}
 /* stats */
 .stats{padding:26px 0 70px}
 .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r)}
@@ -197,7 +197,7 @@ footer .bottom{display:flex;justify-content:space-between;padding-top:26px;font-
   </div>
  </div>
  <div class="hero-media">
-  <div class="main"><img src="assets/images/talo-metsa-aamu.jpg" alt="Puuverhoiltu omakotitalo havumetsän reunassa aamuauringossa"></div>
+  <div class="main"><img src="assets/images/konsepti-1-hero-omatalo.jpg" alt="Puuverhoiltu omakotitalo ja perhe terassilla iltapäivän auringossa" style="object-position:100% 50%"></div>
   <div class="float f1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></div><div><b>Nopeasti säältä suojaan</b>Tehtaalla valmistetut elementit pystytetään sovittuna päivänä.</div></div>
   <div class="float f2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div><div><b>Oma talomyyjä</b>Yksi tuttu ihminen koko projektin ajan.</div></div>
  </div>
@@ -216,11 +216,11 @@ footer .bottom{display:flex;justify-content:space-between;padding-top:26px;font-
   <a class="btn btn-ghost" href="#">Kaikki mallistot</a>
  </div>
  <div class="models">
-  <a class="model" href="#"><figure><img src="assets/images/talo-moderni-pihalla.jpg" alt="Moderni yksitasoinen talo"><span class="tag">1-tasoiset</span></figure><div class="body"><h3>Inno</h3><p>Selkeää modernia arkkitehtuuria kaupunki- ja taajamatonteille. Isot ikkunat, reilut terassit ja rytmikkäät julkisivut.</p><span class="more">Tutustu Inno-malleihin →</span></div></a>
-  <a class="model" href="#"><figure><img src="assets/images/punainen-talo-tammi.jpg" alt="Perinteinen punainen puutalo vehreässä pihassa"><span class="tag">Perinteiset</span></figure><div class="body"><h3>Onni</h3><p>Kodikkaita ja toimivia taloja, joiden klassinen tyyli sopii suomalaiseen maisemaan ympäri maan.</p><span class="more">Tutustu Onni-malleihin →</span></div></a>
-  <a class="model" href="#"><figure><img src="assets/images/talo-tumma-puu-ilta.jpg" alt="Moderni kaksikerroksinen puutalo illalla"><span class="tag">2-kerroksiset</span></figure><div class="body"><h3>Block</h3><p>Kompaktit kaksikerroksiset kodit pienemmillekin tonteille. Alakerrassa oleillaan, yläkerrassa levätään.</p><span class="more">Tutustu Block-malleihin →</span></div></a>
-  <a class="model" href="#"><figure><img src="assets/images/olohuone-moderni.jpg" alt="Moderni olohuone suurine ikkunoineen"><span class="tag">Geometriset</span></figure><div class="body"><h3>Evo</h3><p>Suuret ikkunapinnat tuovat luonnonvalon ja luonnon läheisyyden myös tiiviisti rakennetulle alueelle.</p><span class="more">Tutustu Evo-malleihin →</span></div></a>
-  <a class="model" href="#"><figure><img src="assets/images/mokki-syksy.jpg" alt="Hirsimökki ruskan keskellä"><span class="tag">Loma-asunnot</span></figure><div class="body"><h3>Kuukkeli</h3><p>Laadukkaat loma-asunnot järven rantaan, tunturiin tai metsän siimekseen – ympärivuotiseen käyttöön.</p><span class="more">Tutustu Kuukkeli-malleihin →</span></div></a>
+  <a class="model" href="#"><figure><img src="assets/images/mallit/inno.jpg" alt="Inno-malliston moderni yksitasoinen talo"><span class="tag">1-tasoiset</span></figure><div class="body"><h3>Inno</h3><p>Selkeää modernia arkkitehtuuria kaupunki- ja taajamatonteille. Isot ikkunat, reilut terassit ja rytmikkäät julkisivut.</p><span class="more">Tutustu Inno-malleihin →</span></div></a>
+  <a class="model" href="#"><figure><img src="assets/images/mallit/onni.jpg" alt="Onni-malliston perinteinen talo"><span class="tag">Perinteiset</span></figure><div class="body"><h3>Onni</h3><p>Kodikkaita ja toimivia taloja, joiden klassinen tyyli sopii suomalaiseen maisemaan ympäri maan.</p><span class="more">Tutustu Onni-malleihin →</span></div></a>
+  <a class="model" href="#"><figure><img src="assets/images/mallit/block.jpg" alt="Block-malliston kaksikerroksinen talo"><span class="tag">2-kerroksiset</span></figure><div class="body"><h3>Block</h3><p>Kompaktit kaksikerroksiset kodit pienemmillekin tonteille. Alakerrassa oleillaan, yläkerrassa levätään.</p><span class="more">Tutustu Block-malleihin →</span></div></a>
+  <a class="model" href="#"><figure><img src="assets/images/mallit/evo.jpg" alt="Evo-malliston geometrinen talo"><span class="tag">Geometriset</span></figure><div class="body"><h3>Evo</h3><p>Suuret ikkunapinnat tuovat luonnonvalon ja luonnon läheisyyden myös tiiviisti rakennetulle alueelle.</p><span class="more">Tutustu Evo-malleihin →</span></div></a>
+  <a class="model" href="#"><figure><img src="assets/images/mallit/kuukkeli.jpg" alt="Kuukkeli-malliston loma-asunto"><span class="tag">Loma-asunnot</span></figure><div class="body"><h3>Kuukkeli</h3><p>Laadukkaat loma-asunnot järven rantaan, tunturiin tai metsän siimekseen – ympärivuotiseen käyttöön.</p><span class="more">Tutustu Kuukkeli-malleihin →</span></div></a>
   <a class="model custom" href="#yhteys"><div><span class="eyebrow" style="color:#ff8a8e">Yksilöllinen koti</span><h3>Talo omista suunnitelmistasi</h3><p>Onko teillä jo arkkitehdin piirustukset tai selkeä idea? Toteutamme talopaketin täysin omien suunnitelmienne pohjalta.</p></div><span class="more">Pyydä tarjous suunnitelmistasi →</span></a>
  </div>
 </div></section>

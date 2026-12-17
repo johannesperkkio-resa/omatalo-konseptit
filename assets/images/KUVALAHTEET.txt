@@ -26,3 +26,18 @@ rakennus-elementit.jpg	Pexels – https://www.pexels.com/photo/40496794/
 perhe-muutto.jpg	Pexels – https://www.pexels.com/photo/7415047/
 perhe-olohuone.jpg	Pexels – https://www.pexels.com/photo/8434777/
 mokki-syksy.jpg	Pexels – https://www.pexels.com/photo/15884204/
+
+--- Päivitys 17.12.2026 ---
+konsepti-1-hero-omatalo.jpg: Konsepti 1:n herokuva, tekoälyllä käsitelty talokuva (Omatalo-tyylinen puutalo, terassilla perhe), toimitettu Johanneksen hyväksymänä.
+
+Oikeat Omatalo-mallistojen ulkokuvat (assets/images/mallit/), haettu https://www.omatalo.fi/tietoa-mallistoista (kuvat © Omatalo Oy, käytössä vain luonnoksissa asiakkaan oman sivuston uudistuksen havainnollistamiseen):
+inno.jpg        https://www.omatalo.fi/web/image/109092-21a491bb/Inno_mallistob.jpg
+onni.jpg        https://www.omatalo.fi/web/image/109094-562f74d5/onni_mallistob.jpg
+block.jpg       https://www.omatalo.fi/web/image/109097-3b406faa/block_mallistob.jpg
+evo.jpg         https://www.omatalo.fi/web/image/109099-0402fab7/evo_mallistob.jpg
+kuukkeli.jpg    https://www.omatalo.fi/web/image/109112-a6bdb8a5/kuukkeli_mallistob.jpg
+sometalo.jpg    https://www.omatalo.fi/web/image/109102-19b61ad8/sometalo_mallistob.jpg
+primus.jpg      https://www.omatalo.fi/web/image/109104-7e5f8ecb/primus_mallistob.jpg
+paritalot.jpg   https://www.omatalo.fi/web/image/109106-e95a3271/paritalot_mallistob.jpg
+extend.jpg      https://www.omatalo.fi/web/image/109110-8c283a7e/extend_mallistob.jpg (ei käytössä luonnoksissa)
+Mallikuvien alkuperäisresoluutio on 690x459 px.
