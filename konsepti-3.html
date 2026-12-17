@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omatalo – Arkkitehtuuria, joka kestää vuodenajat | Konsepti 3: Kuva ja arkkitehtuuri</title>
+<meta name="description" content="Pohjoismaista puuarkkitehtuuria Sonkajärveltä. Kuratoidut talomallistot, rehelliset materiaalit ja yksilöllinen suunnittelu.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--paper:#f3efe7;--paper-2:#ebe5da;--stone:#d6cdbd;--wood:#9c7650;--char:#22211e;--char-2:#3a3833;--muted:#77716a;--moss:#59604d;--line:rgba(34,33,30,.14);--red:#b8191f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--char);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.serif{font-family:'Fraunces',Georgia,serif;font-weight:300;letter-spacing:-.015em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.label{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.mark{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:21px;letter-spacing:-.035em}
+.mark i{width:13px;height:13px;background:var(--red);display:block}
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#f6f2ea}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:96px}
+header nav{display:flex;gap:40px;font-size:13.5px;letter-spacing:.06em}
+header nav a{opacity:.86}header nav a:hover{opacity:1}
+.menu-r{display:flex;align-items:center;gap:30px;font-size:13.5px;letter-spacing:.06em}
+.menu-r a.cta{border-bottom:1px solid rgba(246,242,234,.6);padding-bottom:3px}
+.burger{width:26px;display:grid;gap:6px}.burger span{height:1px;background:currentColor;display:block}
+/* hero */
+.hero{position:relative;height:100vh;min-height:760px;max-height:1000px;color:#f6f2ea}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.5) 0%,rgba(20,19,17,0) 24%,rgba(20,19,17,0) 45%,rgba(20,19,17,.6) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:64px;z-index:2}
+.hero .in .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:60px}
+.hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(48px,6.2vw,96px);line-height:1;letter-spacing:-.03em;max-width:900px}
+.hero h1 em{font-style:italic;font-weight:300}
+.hero .side{max-width:300px;font-size:15px;color:rgba(246,242,234,.85);border-left:1px solid rgba(246,242,234,.4);padding-left:22px}
+.hero .side a{display:inline-block;margin-top:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(246,242,234,.6);padding-bottom:3px;color:#fff}
+.caption{position:absolute;right:48px;top:120px;z-index:2;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,242,234,.7);writing-mode:vertical-rl}
+/* intro */
+.intro{padding:150px 0 130px}
+.intro .wrap{display:grid;grid-template-columns:260px 1fr;gap:80px}
+.intro p.big{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,2.7vw,42px);line-height:1.28;letter-spacing:-.015em;color:var(--char)}
+.intro p.big span{color:var(--wood);font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--line)}
+.facts div{padding:28px 30px 0 0}
+.facts b{font-family:'Fraunces';font-weight:300;font-size:52px;line-height:1;display:block;margin-bottom:10px}
+.facts span{font-size:14px;color:var(--muted)}
+/* gallery */
+.gallery{padding:0 0 140px}
+.g-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.g-head h2{font-family:'Fraunces';font-weight:300;font-size:clamp(38px,4vw,62px);line-height:1.05;letter-spacing:-.025em}
+.g-head a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--char);padding-bottom:3px}
+.ggrid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:start}
+.gi{display:block}
+.gi figure{overflow:hidden;background:var(--stone)}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gi:hover img{transform:scale(1.035)}
+.gi .cap{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.gi h3{font-family:'Fraunces';font-weight:400;font-size:28px;letter-spacing:-.01em}
+.gi .cap span{font-size:13px;color:var(--muted)}
+.gi .n{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-right:14px;font-family:'Inter'}
+.g1{grid-column:1/8}.g1 figure{aspect-ratio:7/5}
+.g2{grid-column:8/13;margin-top:180px}.g2 figure{aspect-ratio:4/5}
+.g3{grid-column:2/6}.g3 figure{aspect-ratio:4/5}
+.g4{grid-column:7/13;margin-top:90px}.g4 figure{aspect-ratio:6/4.4}
+/* full bleed */
+.bleed{position:relative;height:88vh;min-height:620px;max-height:860px;color:#f6f2ea}
+.bleed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bleed::after{content:"";position:absolute;inset:0;background:rgba(20,19,17,.55)}
+.bleed blockquote{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(980px,86%)}
+.bleed blockquote p{font-family:'Fraunces';font-weight:300;font-style:italic;font-size:clamp(30px,3.4vw,52px);line-height:1.2;letter-spacing:-.015em}
+.bleed blockquote footer{margin-top:28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+/* materials */
+.mat{padding:150px 0}
+.mat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.mat .imgs{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:end}
+.mat .imgs img{width:100%;object-fit:cover}
+.mat .imgs .a{aspect-ratio:3/4.3}.mat .imgs .b{aspect-ratio:3/4}
+.mat h2{font-family:'Fraunces';font-weight:300;font-size:clamp(38px,4vw,60px);line-height:1.05;letter-spacing:-.025em;margin:22px 0 30px}
+.mat p{color:var(--char-2);font-size:16.5px;max-width:520px;margin-bottom:18px}
+.swatches{display:flex;gap:22px;margin-top:42px}
+.sw{display:grid;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sw i{width:78px;height:78px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+/* interiors */
+.inter{padding:0 0 150px}
+.inter .row{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
+.inter figure img{width:100%;height:100%;object-fit:cover}
+.inter .r1{aspect-ratio:16/10.5}.inter .r2{aspect-ratio:auto;height:100%}
+.inter .txt{display:grid;grid-template-columns:260px 1fr 1fr;gap:80px;margin-top:56px}
+.inter .txt h3{font-family:'Fraunces';font-weight:300;font-size:34px;line-height:1.15;letter-spacing:-.015em}
+.inter .txt p{color:var(--char-2);font-size:15.5px}
+/* process */
+.proc{background:var(--char);color:#ece6db;padding:140px 0}
+.proc h2{font-family:'Fraunces';font-weight:300;font-size:clamp(38px,4vw,60px);line-height:1.05;letter-spacing:-.025em;max-width:760px;margin:22px 0 80px}
+.proc .label{color:#a9a196}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.pgrid div{border-top:1px solid rgba(236,230,219,.25);padding-top:28px}
+.pgrid .no{font-family:'Fraunces';font-style:italic;font-weight:300;font-size:44px;color:#c7a77f;line-height:1}
+.pgrid h3{font-family:'Fraunces';font-weight:400;font-size:24px;margin:22px 0 12px}
+.pgrid p{font-size:15px;color:#bdb5a9}
+/* journal */
+.journal{padding:140px 0}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+.j figure{aspect-ratio:4/5;overflow:hidden;margin-bottom:22px}
+.j img{width:100%;height:100%;object-fit:cover}
+.j h3{font-family:'Fraunces';font-weight:400;font-size:25px;line-height:1.2;letter-spacing:-.01em;margin:10px 0}
+.j p{color:var(--muted);font-size:15px}
+/* contact */
+.contact{background:var(--paper-2);padding:150px 0}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:100px;align-items:end}
+.contact h2{font-family:'Fraunces';font-weight:300;font-size:clamp(46px,5.4vw,84px);line-height:1;letter-spacing:-.03em}
+.contact h2 em{font-style:italic;color:var(--wood)}
+.contact p.l{font-size:17px;color:var(--char-2);margin:30px 0 40px;max-width:520px}
+.btn3{display:inline-flex;align-items:center;gap:16px;background:var(--char);color:var(--paper);padding:20px 32px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.btn3:hover{background:var(--moss)}
+.clist{display:grid;gap:0;border-top:1px solid var(--line)}
+.clist a,.clist div{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+.clist span{color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+footer.f{padding:60px 0 40px;font-size:13.5px;color:var(--muted)}
+footer.f .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer.f nav{display:flex;gap:28px}
+.draft-note{font-size:11.5px;letter-spacing:.04em;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+@media (max-width:1000px){
+ .wrap{padding:0 26px}header nav{display:none}
+ .intro .wrap,.mat .wrap,.contact .wrap,.inter .txt{grid-template-columns:minmax(0,1fr);gap:40px}
+ .ggrid{grid-template-columns:1fr 1fr}.g1,.g2,.g3,.g4{grid-column:auto;margin-top:0}
+ .pgrid,.jgrid{grid-template-columns:1fr 1fr}.inter .row{grid-template-columns:1fr}
+ .hero .in .wrap{flex-direction:column;align-items:flex-start}.caption{display:none}
+}
+@media (max-width:620px){
+ .ggrid,.pgrid,.jgrid,.facts{grid-template-columns:1fr}.menu-r a.cta{display:none}
+ .intro,.mat,.proc,.journal,.contact{padding:90px 0}.gallery,.inter{padding-bottom:90px}
+ .hero h1{font-size:46px}
+ footer.f nav{flex-wrap:wrap;gap:12px 22px}.swatches{flex-wrap:wrap;gap:16px}.sw i{width:60px;height:60px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="mark" href="#" aria-label="Omatalo – etusivu"><i></i>omatalo</a>
+ <nav><a href="#mallisto">Mallisto</a><a href="#materiaalit">Materiaalit</a><a href="#tie">Tie kotiin</a><a href="#tarinat">Tarinat</a></nav>
+ <div class="menu-r"><a class="cta" href="#yhteys">Varaa tapaaminen</a><span class="burger" aria-hidden="true"><span></span><span></span></span></div>
+</div></header>
+<main>
+<section class="hero">
+ <img src="assets/images/jarvimaisema-punainen-talo.jpg" alt="Tyyni järvi, havumetsä ja punainen talo rannalla">
+ <span class="caption">Järvimaisema · Itä-Suomi</span>
+ <div class="in"><div class="wrap">
+  <h1>Arkkitehtuuria, joka <em>kestää</em> vuodenajat.</h1>
+  <div class="side">Pohjoismaista puurakentamista, valoa ja mittasuhteita – suunniteltu yksilöllisesti, valmistettu huolella Sonkajärvellä.<br><a href="#mallisto">Tutustu mallistoon</a></div>
+ </div></div>
+</section>
+
+<section class="intro"><div class="wrap">
+ <div><span class="label">Omatalo — Filosofia</span></div>
+ <div>
+  <p class="big">Hyvä koti syntyy valosta, mittasuhteista ja materiaalien rehellisyydestä. Se on <span>suunniteltu paikkaansa</span> – tonttiin, maisemaan ja elämään, jota sen seinien sisällä eletään.</p>
+  <div class="facts">
+   <div><b>30 000+</b><span>kotia vuosikymmenten aikana</span></div>
+   <div><b>9</b><span>kuratoitua mallistoa, jokainen muunneltava</span></div>
+   <div><b>1</b><span>tehdas Sonkajärvellä, vakioidut olosuhteet</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="gallery" id="mallisto"><div class="wrap">
+ <div class="g-head"><div><span class="label">Mallisto</span><h2 style="margin-top:18px">Valikoituja<br>lähtökohtia</h2></div><a href="#">Koko mallisto</a></div>
+ <div class="ggrid">
+  <a class="gi g1" href="#"><figure><img src="assets/images/talo-tumma-puu-ilta.jpg" alt="Tumma puutalo iltavalossa"></figure><div class="cap"><h3><span class="n">01</span>Evo</h3><span>Geometria ja luonnonvalo</span></div></a>
+  <a class="gi g2" href="#"><figure><img src="assets/images/puujulkisivu-detalji.jpg" alt="Tumma puujulkisivu ja ikkuna sinistä taivasta vasten"></figure><div class="cap"><h3><span class="n">02</span>Inno</h3><span>Rytmikäs julkisivu</span></div></a>
+  <a class="gi g3" href="#"><figure><img src="assets/images/mokki-syksy.jpg" alt="Hirsinen loma-asunto ruskan keskellä" style="object-position:40% center"></figure><div class="cap"><h3><span class="n">03</span>Kuukkeli</h3><span>Loma-asunto luontoon</span></div></a>
+  <a class="gi g4" href="#"><figure><img src="assets/images/hirsitalo-tumma.jpg" alt="Perinteinen tumma puutalo kesäniityllä"></figure><div class="cap"><h3><span class="n">04</span>Onni</h3><span>Klassinen suomalainen koti</span></div></a>
+ </div>
+</div></section>
+
+<section class="bleed">
+ <img src="assets/images/hero-moderni-talo-talvi.jpg" alt="Moderni puutalo suurine ikkunoineen talvisessa koivumetsässä">
+ <blockquote><p>”Talo ei ole valmis, kun se seisoo tontilla. Se on valmis, kun siinä asutaan.”</p><footer>Omatalo — Suunnitteluperiaate</footer></blockquote>
+</section>
+
+<section class="mat" id="materiaalit"><div class="wrap">
+ <div class="imgs"><img class="a" src="assets/images/puupalkit-sisakatto.jpg" alt="Puupalkkirakenteinen sisäkatto"><img class="b" src="assets/images/rakennus-runko.jpg" alt="Puurunko rakennusvaiheessa" style="object-position:30% center"></div>
+ <div>
+  <span class="label">Materiaalit &amp; valmistus</span>
+  <h2>Puusta.<br>Sonkajärveltä.</h2>
+  <p>Jokainen talopaketti valmistetaan kuivissa ja lämpimissä tehdastiloissa vakioiduissa olosuhteissa. Mittatarkat, energiatehokkaat elementit ja huolella valitut materiaalit ovat kestävän kodin perusta.</p>
+  <p>Rakenteemme ovat CE-merkittyjä, ja talo toimitetaan tontille sovittuna ajankohtana hyvin säältä suojattuna. Puu sitoo hiiltä koko talon elinkaaren ajan.</p>
+  <div class="swatches">
+   <div class="sw"><i style="background:#e9dcc6"></i>Kuusi</div>
+   <div class="sw"><i style="background:#c49a6c"></i>Mänty</div>
+   <div class="sw"><i style="background:#8f8a80"></i>Kivi</div>
+   <div class="sw"><i style="background:#2b2a27"></i>Hiili</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="inter"><div class="wrap">
+ <div class="row"><figure class="r1"><img src="assets/images/olohuone-lampimat-savyt.jpg" alt="Lämpimän sävyinen olohuone suurine ikkunoineen"></figure><figure class="r2"><img src="assets/images/ikkuna-nojatuoli.jpg" alt="Nojatuoli suuren ikkunan ääressä"></figure></div>
+ <div class="txt">
+  <span class="label">Sisätilat</span>
+  <h3>Sisältä yhtä mietitty kuin ulkoa.</h3>
+  <p>Pohjaratkaisua voi pidentää, levittää tai peilata, ja sisäkaton muoto valitaan tunnelman mukaan – suora tai vino, korkea ja ilmava. Talopakettirakentajana teet sisustusvalinnat täysin oman mielesi mukaan.</p>
+ </div>
+</div></section>
+
+<section class="proc" id="tie"><div class="wrap">
+ <span class="label">Tie kotiin</span>
+ <h2>Neljä vaihetta, yksi kumppani – alusta loppuun.</h2>
+ <div class="pgrid">
+  <div><span class="no">i.</span><h3>Keskustelu</h3><p>Tutustumme tonttiin, toiveisiin ja elämäntilanteeseen. Talomyyjä auttaa löytämään oikean lähtökohdan.</p></div>
+  <div><span class="no">ii.</span><h3>Suunnittelu</h3><p>Malli muokataan tai suunnitelma toteutetaan yksilöllisesti. Toimitussisältö eritellään tarjouksessa.</p></div>
+  <div><span class="no">iii.</span><h3>Valmistus</h3><p>Elementit valmistetaan tehtaalla Sonkajärvellä mittatarkasti ja säältä suojassa.</p></div>
+  <div><span class="no">iv.</span><h3>Pystytys</h3><p>Ammattilaisemme hoitavat vaativimmat työvaiheet nopeasti ja huolellisesti.</p></div>
+ </div>
+</div></section>
+
+<section class="journal" id="tarinat"><div class="wrap">
+ <div class="g-head"><div><span class="label">Tarinat</span><h2 style="margin-top:18px">Koteja ja ihmisiä</h2></div><a href="#">Kaikki tarinat</a></div>
+ <div class="jgrid">
+  <a class="j" href="#"><figure><img src="assets/images/punainen-mokki-niitty.jpg" alt="Pieni punainen mökki kukkivalla niityllä"></figure><span class="label">Loma-asunto</span><h3>Pieni talo, suuri maisema</h3><p>Miten mitoittaa loma-asunto niin, että luonto pääsee sisään.</p></a>
+  <a class="j" href="#"><figure><img src="assets/images/olohuone-kasvit.jpg" alt="Valoisa olohuone, kasveja ja puukalusteita"></figure><span class="label">Sisustus</span><h3>Valon reitti talon läpi</h3><p>Ikkunoiden sijoittelu ratkaisee arjen tunnelman.</p></a>
+  <a class="j" href="#"><figure><img src="assets/images/suunnittelu-piirustukset.jpg" alt="Arkkitehti piirtää talon suunnitelmaa"></figure><span class="label">Suunnittelu</span><h3>Omista suunnitelmista talopaketiksi</h3><p>Arkkitehdin piirustukset muuttuvat mittatarkoiksi elementeiksi.</p></a>
+ </div>
+</div></section>
+
+<section class="contact" id="yhteys"><div class="wrap">
+ <div>
+  <span class="label">Yhteys</span>
+  <h2 style="margin-top:22px">Aloitetaan <em>keskustelu.</em></h2>
+  <p class="l">Kerro meille tontistasi ja toiveistasi. Talomyyjämme kuuntelee, kysyy oikeat kysymykset ja auttaa löytämään kodin, joka sopii juuri teille.</p>
+  <a class="btn3" href="#">Varaa tapaaminen talomyyjän kanssa <span>→</span></a>
+ </div>
+ <div class="clist">
+  <a href="mailto:info@omatalo.fi"><span>Sähköposti</span>info@omatalo.fi</a>
+  <a href="tel:+358503056190"><span>Puhelin</span>050 305 6190</a>
+  <div><span>Tehdas</span>Rutakontie 50, Sonkajärvi</div>
+  <a href="#"><span>Esite</span>Tilaa mallistoesite →</a>
+ </div>
+</div></section>
+</main>
+<footer class="f"><div class="wrap">
+ <a class="mark" href="#"><i></i>omatalo</a>
+ <nav><a href="#">Ammattilaisille</a><a href="#">Vastuullisuus</a><a href="#">Tietosuoja</a><a href="#">Evästeasetukset</a></nav>
+ <span>© Omatalo Oy 2026</span>
+ <span class="draft-note">Ilmeluonnos 3/3 · ResaHost · kuvat kuvapankista</span>
+</div></footer>
+</body></html>

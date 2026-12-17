@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omatalo – Omakotitalo ilman yllätyksiä | Konsepti 2: Helppo prosessi ja liidit</title>
+<meta name="description" content="Pyydä hinta-arvio talopaketista. Selkeät vaiheet, läpinäkyvä toimitussisältö ja oma talomyyjä. Yli 30 000 toimitusta, valmistettu Sonkajärvellä.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--red:#e01b22;--red-d:#b9131a;--ink:#0f1215;--ink-2:#1b2026;--txt:#2a3037;--muted:#626a73;--bg:#ffffff;--soft:#f3f4f6;--line:#e3e6ea;--yel:#ffd43b;--grn:#16a34a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--txt);background:var(--bg);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+h1,h2,h3,.disp{font-family:'Archivo',sans-serif;color:var(--ink);letter-spacing:-.025em;line-height:1.04}
+h2{font-size:clamp(32px,3.6vw,52px);font-weight:900;margin:12px 0 16px}
+.kicker{font-family:'Archivo';font-weight:800;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Archivo';font-weight:800;font-size:17px;padding:17px 28px;border-radius:10px;border:0;cursor:pointer;transition:.15s;letter-spacing:-.005em}
+.btn svg{width:19px;height:19px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(224,27,34,.7)}.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-yel{background:var(--yel);color:var(--ink)}.btn-yel:hover{filter:brightness(.95)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.om-logo{display:inline-flex;align-items:flex-start;background:var(--red);color:#fff;font-family:'Archivo';font-weight:800;font-size:25px;letter-spacing:-.04em;padding:9px 15px 11px;line-height:1;border-radius:3px}
+.om-logo sup{font-size:9px;margin:2px 0 0 2px}
+/* header */
+.promo{background:var(--yel);color:var(--ink);font-weight:600;font-size:14.5px;text-align:center;padding:9px 16px}
+.promo a{text-decoration:underline;font-weight:800}
+header{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;height:78px;gap:40px}
+header nav{display:flex;gap:26px;white-space:nowrap;font-weight:600;font-size:15px;color:#c8cdd3;flex:1}
+header nav a:hover{color:#fff}
+.h-phone{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-weight:800;font-size:17px}
+.h-phone small{display:block;font-family:'Inter';font-weight:500;font-size:12px;color:#9aa2ab;line-height:1}
+.h-phone .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+header .btn{padding:13px 20px;font-size:15.5px}
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,15,.94) 0%,rgba(10,12,15,.82) 40%,rgba(10,12,15,.35) 75%,rgba(10,12,15,.25))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding-top:60px;padding-bottom:70px}
+.hero h1{color:#fff;font-size:clamp(44px,5.2vw,76px);font-weight:900;margin:18px 0 20px}
+.hero h1 mark{background:none;color:var(--yel)}
+.pill{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px 7px 8px;border-radius:999px;font-size:14px;font-weight:600}
+.pill b{background:var(--red);border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.04em}
+.hero p.sub{font-size:19.5px;color:#d5dae0;max-width:560px}
+.checks{list-style:none;display:grid;gap:12px;margin:28px 0 34px}
+.checks li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:17px}
+.checks svg{width:24px;height:24px;flex:none;background:var(--grn);color:#fff;border-radius:50%;padding:4px}
+.hero-alt{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero-alt a.lnk{font-weight:700;border-bottom:2px solid var(--yel);padding-bottom:2px}
+/* quiz card */
+.quiz{background:#fff;color:var(--txt);border-radius:20px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.quiz h3{font-size:26px;font-weight:900}
+.quiz .stepn{font-size:13px;font-weight:700;color:var(--muted)}
+.bar{height:6px;background:var(--soft);border-radius:9px;margin:14px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;width:33%;background:var(--red);border-radius:9px;transition:.3s}
+.q-label{font-weight:700;color:var(--ink);font-size:15.5px;margin:0 0 10px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.chip{border:2px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;font-family:inherit;color:var(--ink);text-align:left}
+.chip .em{font-size:20px}
+.chip.on{border-color:var(--red);background:#fff4f4;box-shadow:0 0 0 3px rgba(224,27,34,.12)}
+.chips.three{grid-template-columns:repeat(3,1fr)}
+.quiz .btn{width:100%}
+.quiz .fine{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:13px;color:var(--muted)}
+.quiz .fine span::before{content:"✓ ";color:var(--grn);font-weight:800}
+.qstep{display:none}.qstep.on{display:block}
+.quiz input{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+/* trust bar */
+.trust{background:var(--ink-2);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
+.trust div{display:flex;gap:14px;align-items:center}
+.trust b{font-family:'Archivo';font-size:30px;font-weight:900;color:var(--yel);letter-spacing:-.03em}
+.trust span{font-size:14.5px;color:#c3c9d0;line-height:1.35}
+/* process */
+section{padding:96px 0}
+.center{text-align:center;max-width:780px;margin:0 auto 54px}
+.center p{font-size:18.5px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.timeline::before{content:"";position:absolute;left:10%;right:10%;top:34px;height:4px;background:linear-gradient(90deg,var(--red),var(--yel));border-radius:4px}
+.tl{text-align:center;padding:0 14px;position:relative}
+.tl .num{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid var(--red);display:grid;place-items:center;margin:0 auto 20px;font-family:'Archivo';font-weight:900;font-size:28px;color:var(--ink)}
+.tl:nth-child(n+4) .num{border-color:#f5a524}
+.tl:last-child .num{background:var(--red);color:#fff;border-color:var(--red)}
+.tl .dur{display:inline-block;background:var(--soft);font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
+.tl h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.tl p{font-size:15px;color:var(--muted)}
+.tl-cta{display:flex;justify-content:center;gap:16px;margin-top:50px}
+/* cost */
+.cost{background:var(--soft)}
+.cost .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.cost .lead{font-size:18.5px;color:var(--muted);margin-bottom:26px}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.incl .col{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.incl h4{font-family:'Archivo';font-size:18px;color:var(--ink);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.incl ul{list-style:none;display:grid;gap:9px;font-size:15px}
+.incl li{display:flex;gap:10px}
+.incl .yes li::before{content:"✓";color:var(--grn);font-weight:900}
+.incl .you li::before{content:"→";color:#f59e0b;font-weight:900}
+.badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#dcfce7;color:#166534;font-family:'Inter'}
+.badge.o{background:#fef3c7;color:#92400e}
+.save{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.save div{background:var(--ink);color:#fff;border-radius:12px;padding:18px}
+.save b{font-family:'Archivo';font-size:19px;display:block;color:var(--yel)}
+.save span{font-size:14px;color:#c3c9d0}
+/* models */
+.filter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.filter button{font:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid-m{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.m{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.2s}
+.m:hover{box-shadow:0 24px 50px -24px rgba(15,18,21,.35);transform:translateY(-3px)}
+.m figure{aspect-ratio:4/3;position:relative;overflow:hidden}
+.m figure img{width:100%;height:100%;object-fit:cover}
+.m .lbl{position:absolute;top:12px;left:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;padding:4px 10px;border-radius:6px}
+.m .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m h3{font-size:22px;font-weight:900}
+.m .meta{display:flex;gap:8px;flex-wrap:wrap}
+.m .meta span{font-size:12.5px;font-weight:700;background:var(--soft);padding:3px 9px;border-radius:6px;color:var(--txt)}
+.m p{font-size:14.5px;color:var(--muted)}
+.m .act{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-family:'Archivo'}
+.m .act a{color:var(--red)}
+.m.hide{display:none}
+/* reviews */
+.reviews{background:var(--ink);color:#fff}
+.reviews h2{color:#fff}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv .c{background:var(--ink-2);border-radius:var(--r);padding:28px;border:1px solid #2a313a}
+.rv .stars{color:var(--yel);font-size:19px;letter-spacing:3px}
+.rv p{font-size:17px;color:#e3e7eb;margin:14px 0 20px;line-height:1.55}
+.rv .who{display:flex;gap:12px;align-items:center;font-size:14px;color:#9aa2ab}
+.rv .who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.rv .who b{color:#fff;display:block;font-size:15px}
+.score{display:flex;gap:40px;align-items:center;justify-content:center;margin-bottom:46px;flex-wrap:wrap}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{font-family:'Archivo';font-weight:800;font-size:20px;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-size:28px;line-height:.8;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--muted);font-size:16px;max-width:640px}
+/* final cta */
+.final{background:var(--red);color:#fff;padding:80px 0}
+.final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.final h2{color:#fff;font-size:clamp(34px,3.8vw,56px)}
+.final p{font-size:19px;color:#ffe3e4}
+.cb{background:#fff;border-radius:18px;padding:30px;display:grid;gap:12px;color:var(--txt)}
+.cb h3{font-size:24px;font-weight:900}
+.cb .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb input,.cb select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:14px;width:100%;color:var(--ink)}
+.cb label.c{font-size:13px;color:var(--muted);display:flex;gap:9px;align-items:flex-start}
+.cb label.c input{width:auto;margin-top:3px;accent-color:var(--red)}
+.cb .btn{background:var(--ink);color:#fff}
+.cb small{text-align:center;color:var(--muted);font-size:13px}
+footer{background:var(--ink);color:#9aa2ab;padding:56px 0 28px;font-size:14.5px}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid #262c33}
+footer ul{list-style:none;display:grid;gap:8px}
+footer h4{color:#fff;font-family:'Archivo';margin-bottom:12px}
+footer .bot{display:flex;justify-content:space-between;padding-top:22px;font-size:13px;gap:20px;flex-wrap:wrap}
+.draft-note{background:#262c33;color:#c3c9d0;font-size:12px;padding:5px 12px;border-radius:999px}
+.sticky-m{display:none}
+@media (max-width:1080px){
+ header nav{display:none}.hero .wrap,.cost .wrap,.faq .wrap,.final .wrap{grid-template-columns:1fr}
+ .grid-m{grid-template-columns:1fr 1fr}.rv{grid-template-columns:1fr}
+ .timeline{grid-template-columns:1fr;gap:26px}.timeline::before{display:none}
+ .tl{text-align:left;display:grid;grid-template-columns:72px 1fr;gap:0 18px}.tl .num{margin:0;grid-row:span 3}
+ .trust .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}.h-phone{display:none}header .wrap{justify-content:space-between}
+ .grid-m,.incl,.save,.cb .row{grid-template-columns:1fr}.chips.three{grid-template-columns:1fr 1fr 1fr}
+ .hero h1{font-size:42px}.tl-cta{flex-direction:column}
+ .sticky-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;padding:10px;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+ .sticky-m .btn{flex:1;padding:14px;font-size:15px}
+ section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<div class="promo">Rakennatko vuonna 2027? Nyt on hyvä hetki aloittaa suunnittelu – hinta-arvio on maksuton ja ilman sitoumuksia. <a href="#hinta-arvio">Pyydä hinta-arvio →</a></div>
+<header><div class="wrap">
+ <a class="om-logo " href="#" aria-label="Omatalo – etusivu"><span>omatalo</span><sup>®</sup></a>
+ <nav><a href="#mallit">Talomallit</a><a href="#prosessi">Näin se etenee</a><a href="#hinta">Mitä paketti sisältää</a><a href="#kokemukset">Kokemukset</a></nav>
+ <div class="h-phone"><span class="dot"></span><div><small>Talomyyjät palvelevat arkisin</small>050 305 6190</div></div>
+ <a class="btn btn-red" href="#hinta-arvio">Pyydä hinta-arvio</a>
+</div></header>
+
+<main>
+<section class="hero" id="hinta-arvio" style="padding:0">
+ <div class="bg"><img src="assets/images/talo-tumma-puu-ilta.jpg" alt="Moderni puutalo iltavalaistuksessa"></div>
+ <div class="wrap">
+  <div>
+   <span class="pill"><b>UUSI</b> Hinta-arvio talopaketista 2 arkipäivässä</span>
+   <h1>Omakotitalo<br>ilman <mark>yllätyksiä.</mark></h1>
+   <p class="sub">Selkeä toimitussisältö, ennakoitava aikataulu ja oma talomyyjä – mallin valinnasta siihen päivään, kun talo seisoo tontilla säältä suojassa.</p>
+   <ul class="checks">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Valmis talomalli tai täysin omat suunnitelmat</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Tarkka toimitussisältö eriteltynä tarjouksessa</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Valmistettu omalla tehtaalla Sonkajärvellä</li>
+   </ul>
+   <div class="hero-alt"><a class="btn btn-yel" href="#mallit">Selaa talomalleja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="#yhteys">Tilaa maksuton talokirja</a></div>
+  </div>
+  <form class="quiz" id="quiz" onsubmit="return false">
+   <div class="quiz-top"><h3>Laske hinta-arvio</h3><span class="stepn" id="stepn">Vaihe 1/3</span></div>
+   <div class="bar"><i id="bar"></i></div>
+   <div class="qstep on" data-s="1">
+    <p class="q-label">Mitä olet rakentamassa?</p>
+    <div class="chips" data-group="tyyppi">
+     <button type="button" class="chip on"><span class="em">🏡</span>Omakotitalo</button>
+     <button type="button" class="chip"><span class="em">🌲</span>Loma-asunto</button>
+     <button type="button" class="chip"><span class="em">🏘️</span>Paritalo</button>
+     <button type="button" class="chip"><span class="em">🧰</span>Lisätila / piharakennus</button>
+    </div>
+    <p class="q-label">Toivottu koko</p>
+    <div class="chips three" data-group="koko">
+     <button type="button" class="chip">alle 100 m²</button>
+     <button type="button" class="chip on">100–150 m²</button>
+     <button type="button" class="chip">yli 150 m²</button>
+    </div>
+    <button class="btn btn-red" type="button" data-next>Jatka – vie alle minuutin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+   <div class="qstep" data-s="2">
+    <p class="q-label">Onko sinulla jo tontti?</p>
+    <div class="chips" data-group="tontti"><button type="button" class="chip on">Kyllä, tontti on</button><button type="button" class="chip">Etsin vielä</button></div>
+    <p class="q-label">Milloin haluaisit aloittaa?</p>
+    <div class="chips three" data-group="aika"><button type="button" class="chip">Heti</button><button type="button" class="chip on">Vuoden sisällä</button><button type="button" class="chip">Myöhemmin</button></div>
+    <button class="btn btn-red" type="button" data-next>Viimeinen vaihe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+   <div class="qstep" data-s="3">
+    <p class="q-label">Minne lähetämme hinta-arvion?</p>
+    <input placeholder="Nimi" aria-label="Nimi"><input placeholder="Sähköposti tai puhelin" aria-label="Sähköposti tai puhelin">
+    <button class="btn btn-red" type="button" data-done>Lähetä – saat arvion 2 arkipäivässä</button>
+   </div>
+   <div class="fine"><span>Maksuton</span><span>Ei sitoumuksia</span><span>Vastaamme nopeasti</span></div>
+  </form>
+ </div>
+</section>
+
+<div class="trust"><div class="wrap">
+ <div><b>30 000+</b><span>toimitettua<br>talopakettia</span></div>
+ <div><b>9</b><span>muunneltavaa<br>mallistoa</span></div>
+ <div><b>CE</b><span>merkityt, energia-<br>tehokkaat rakenteet</span></div>
+ <div><b>1</b><span>oma talomyyjä<br>koko projektiin</span></div>
+</div></div>
+
+<section id="prosessi"><div class="wrap">
+ <div class="center"><span class="kicker">Näin se etenee</span><h2>Viisi selkeää vaihetta. Ei arvailua.</h2><p>Tiedät jokaisessa vaiheessa, mitä seuraavaksi tapahtuu, kuka sen tekee ja milloin. Aikataulu on esimerkki – sovimme omasi yhdessä.</p></div>
+ <div class="timeline">
+  <div class="tl"><div class="num">1</div><span class="dur">1 PÄIVÄ</span><h3>Hinta-arvio</h3><p>Kerrot toiveet lomakkeella tai puhelimessa. Saat suuntaa-antavan arvion nopeasti.</p></div>
+  <div class="tl"><div class="num">2</div><span class="dur">2–4 VIIKKOA</span><h3>Suunnittelu</h3><p>Muokkaamme mallin tonttiisi ja tarpeisiisi. Saat tarjouksen, jossa sisältö on eritelty.</p></div>
+  <div class="tl"><div class="num">3</div><span class="dur">LUPAVAIHE</span><h3>Lupakuvat</h3><p>Toimitamme rakennuslupakuvat ja energiaselvityksen, jotka lupa edellyttää.</p></div>
+  <div class="tl"><div class="num">4</div><span class="dur">SOVITTU VIIKKO</span><h3>Valmistus</h3><p>Elementit valmistetaan mittatarkasti kuivissa ja lämpimissä tehdastiloissa.</p></div>
+  <div class="tl"><div class="num">5</div><span class="dur">MUUTAMA PÄIVÄ</span><h3>Säältä suojaan</h3><p>Toimitus sovittuna päivänä ja nopea pystytys – talo on säältä suojassa.</p></div>
+ </div>
+ <div class="tl-cta"><a class="btn btn-red" href="#hinta-arvio">Aloita vaiheesta 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#yhteys">Soita minulle</a></div>
+</div></section>
+
+<section class="cost" id="hinta"><div class="wrap">
+ <div>
+  <span class="kicker">Kustannukset ennakkoon</span>
+  <h2>Tiedät, mitä maksat – ja mistä.</h2>
+  <p class="lead">Talopaketin hintaan vaikuttavat talon koko ja malli, toimitussisältö ja asennusten laajuus. Näytämme avoimesti, mitä pakettiin kuuluu ja mitä hankit itse, jotta kokonaisbudjetti pysyy hallinnassa.</p>
+  <img src="assets/images/rakennus-elementit.jpg" alt="Puuelementtitalo pystytysvaiheessa" style="border-radius:16px;aspect-ratio:16/9;object-fit:cover;width:100%">
+ </div>
+ <div>
+  <div class="incl">
+   <div class="col yes"><h4>Kuuluu pakettiin <span class="badge">perustoimitus</span></h4><ul><li>Rakennuslupakuvat ja energiaselvitys</li><li>Rakennesuunnitelmat</li><li>Ulkoseinäelementit</li><li>Ikkunat ja ulko-ovet</li><li>Kantavat rakenteet ja vesikate</li><li>Yläpohjan eristys ja koolaus</li><li>Räystäs- ja aluslaudoitukset</li><li>Väliseinät</li></ul></div>
+   <div class="col you"><h4>Hankit itse <span class="badge o">voit kilpailuttaa</span></h4><ul><li>Tontin raivaus ja maarakennus</li><li>Perustukset</li><li>Liittymät ja viranomaismaksut</li><li>LVIS-työt</li><li>Sisävalmistus ja pinnat</li><li>Pihatyöt</li></ul><p style="font-size:13.5px;color:var(--muted);margin-top:14px">Tarkka sisältö on aina asiakaskohtainen ja eritellään tarjouksessa.</p></div>
+  </div>
+  <div class="save">
+   <div><b>Säästä omalla työllä</b><span>Tee itse, mitä osaat.</span></div>
+   <div><b>Kilpailuta</b><span>Valitse jatkorakentajat vapaasti.</span></div>
+   <div><b>Valitse vapaasti</b><span>Sisustus täysin mieleiseksesi.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mallit"><div class="wrap">
+ <div class="center"><span class="kicker">Talomallit</span><h2>Löydä sopiva malli 30 sekunnissa</h2><p>Kaikki mallit ovat muokattavissa: pidennys, peilikuva, julkisivu, kattomuoto ja värit.</p></div>
+ <div class="filter" id="filter">
+  <button class="on" data-f="all">Kaikki</button><button data-f="1krs">1-tasoiset</button><button data-f="2krs">2-kerroksiset</button><button data-f="loma">Loma-asunnot</button><button data-f="pari">Paritalot</button><button data-f="pieni">Pienet kodit</button>
+ </div>
+ <div class="grid-m" id="grid">
+  <article class="m" data-t="1krs"><figure><img src="assets/images/talo-moderni-pihalla.jpg" alt="Moderni yksitasoinen talo"><span class="lbl">SUOSITTU</span></figure><div class="b"><h3>Inno</h3><div class="meta"><span>1-tasoinen</span><span>Moderni</span></div><p>Selkeä arkkitehtuuri taajamatonteille, isot ikkunat ja terassit.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="1krs"><figure><img src="assets/images/punainen-talo-tammi.jpg" alt="Perinteinen punainen puutalo"></figure><div class="b"><h3>Onni</h3><div class="meta"><span>1-tasoinen</span><span>Perinteinen</span></div><p>Kodikas ja toimiva klassikko suomalaiseen maisemaan.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="2krs"><figure><img src="assets/images/talo-tumma-puu-ilta.jpg" alt="Moderni kaksikerroksinen talo"></figure><div class="b"><h3>Block</h3><div class="meta"><span>2-kerroksinen</span><span>Kompakti</span></div><p>Tilava koti pienellekin tontille. Makuuhuoneet yläkerrassa.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="1krs 2krs"><figure><img src="assets/images/olohuone-moderni.jpg" alt="Moderni olohuone suurine ikkunoineen"><span class="lbl">PALJON VALOA</span></figure><div class="b"><h3>Evo</h3><div class="meta"><span>1–2 krs</span><span>Geometrinen</span></div><p>Suuret ikkunapinnat ja luonnonvalo tiiviilläkin tontilla.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="1krs 2krs"><figure><img src="assets/images/talo-valkoinen-puu.jpg" alt="Vaalea puutalo"></figure><div class="b"><h3>Sometalo</h3><div class="meta"><span>1- ja 2-tasoinen</span><span>Yhteisön toive</span></div><p>Suunniteltu Instagram-seuraajiemme toiveiden pohjalta.</p><div class="act"><span>2 mallia</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="pieni 1krs"><figure><img src="assets/images/talo-koivu.jpg" alt="Pieni vaalea puutalo koivun vieressä" style="object-position:center 70%"></figure><div class="b"><h3>Primus</h3><div class="meta"><span>Pieni koti</span><span>Moderni</span></div><p>Pienet modernit talot fiksuilla pohjaratkaisuilla.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="pari"><figure><img src="assets/images/punaiset-talot-maaseutu.jpg" alt="Kaksi punaista puutaloa"></figure><div class="b"><h3>Paritalot</h3><div class="meta"><span>Paritalo</span><span>Tehokas</span></div><p>Tehokkaat ja toimivat ratkaisut kahdelle asunnolle.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+  <article class="m" data-t="loma"><figure><img src="assets/images/mokki-syksy.jpg" alt="Hirsimökki syksyisessä metsässä"></figure><div class="b"><h3>Kuukkeli</h3><div class="meta"><span>Loma-asunto</span><span>Ympärivuotinen</span></div><p>Laadukkaat loma-asunnot rantaan, tunturiin ja metsään.</p><div class="act"><span>Monta kokoa</span><a href="#hinta-arvio">Pyydä hinta →</a></div></div></article>
+ </div>
+</div></section>
+
+<section class="reviews" id="kokemukset"><div class="wrap">
+ <div class="center"><span class="kicker" style="color:var(--yel)">Rakentajien kokemuksia</span><h2>Rakentajat kertovat</h2></div>
+ <div class="rv">
+  <div class="c"><div class="stars">★★★★★</div><p>”Tarjouksesta näki heti, mitä pakettiin kuuluu ja mitä meidän piti hankkia itse. Budjetti piti loppuun asti.”</p><div class="who"><img src="assets/images/pariskunta-keittio.jpg" alt=""><div><b>Pariskunta, Kuopio</b>Inno-malli · esimerkki</div></div></div>
+  <div class="c"><div class="stars">★★★★★</div><p>”Talo oli säältä suojassa muutamassa päivässä. Pystytysporukka teki työnsä nopeasti ja siististi.”</p><div class="who"><img src="assets/images/perhe-ulkona.jpg" alt=""><div><b>Perhe, Iisalmi</b>Onni-malli · esimerkki</div></div></div>
+  <div class="c"><div class="stars">★★★★★</div><p>”Muokkasimme mallia ja teimme sisävalmistuksen pitkälti itse. Säästö oli tuntuva.”</p><div class="who"><img src="assets/images/perhe-olohuone.jpg" alt=""><div><b>Perhe, Oulu</b>Block-malli · esimerkki</div></div></div>
+ </div>
+</div></section>
+
+<section class="faq" id="ukk"><div class="wrap">
+ <div><span class="kicker">Usein kysyttyä</span><h2>Kysymyksiä talopaketista?</h2><p style="color:var(--muted);font-size:18px;margin-bottom:26px">Jos vastausta ei löydy, talomyyjämme auttaa mielellään.</p><a class="btn btn-red" href="#yhteys">Kysy talomyyjältä <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <div>
+  <details open><summary>Paljonko talopaketti maksaa?</summary><p>Hintaan vaikuttavat talon koko ja malli, toimitussisältö ja asennusten laajuus. Pyydä hinta-arvio, niin saat suuntaa-antavan hinnan juuri omalle kodillesi.</p></details>
+  <details><summary>Voinko muokata talomallia?</summary><p>Kyllä. Pohjaa voi pidentää, leventää tai peilata, julkisivua, kattomuotoa ja värejä voi muuttaa, ja lisäksi voi tulla katoksia, erkkereitä tai pergoloita.</p></details>
+  <details><summary>Kuinka nopeasti talo on säältä suojassa?</summary><p>Tehtaalla valmistetut elementit pystytetään nopeasti, ja talo on säältä suojassa tyypillisesti muutamassa päivässä toimituksesta.</p></details>
+  <details><summary>Voiko talon tehdä omista suunnitelmista?</summary><p>Voi. Toteutamme talopaketin myös täysin arkkitehdin tai omien suunnitelmiesi pohjalta.</p></details>
+  <details><summary>Mitä minun pitää hoitaa itse?</summary><p>Yleensä tontin maarakennustyöt, perustukset, liittymät sekä pakettiin kuulumattomat työt ja tarvikkeet. Kaikki eritellään tarjouksessa.</p></details>
+ </div>
+</div></section>
+
+<section class="final" id="yhteys"><div class="wrap">
+ <div><span class="kicker" style="color:var(--yel)">Matalan kynnyksen yhteydenotto</span><h2>Jätä numerosi – soitamme sinulle.</h2><p>Kymmenen minuutin puhelulla selviää, mikä malli ja toimitussisältö sopii juuri sinulle. Voit myös tilata maksuttoman talokirjan.</p></div>
+ <form class="cb" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Kiitos! Soitamme pian.'">
+  <h3>Soita minulle</h3>
+  <div class="row"><input placeholder="Nimi" aria-label="Nimi" required><input placeholder="Puhelinnumero" aria-label="Puhelinnumero" required></div>
+  <select aria-label="Sopiva soittoaika"><option>Sopiva soittoaika: mikä tahansa</option><option>Aamupäivä</option><option>Iltapäivä</option></select>
+  <label class="c"><input type="checkbox" checked> Lähettäkää minulle myös maksuton talokirja sähköpostilla</label>
+  <label class="c"><input type="checkbox" required> Hyväksyn tietojeni käsittelyn tietosuojaselosteen mukaisesti</label>
+  <button class="btn" type="submit">Pyydä soittoa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <small>Ei myyntipainostusta – vain selkeät vastaukset.</small>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="om-logo " href="#" aria-label="Omatalo – etusivu"><span>omatalo</span><sup>®</sup></a><p style="margin-top:16px;max-width:300px">Omatalo Oy · Rutakontie 50, 74300 Sonkajärvi<br>info@omatalo.fi · 050 305 6190</p></div>
+  <div><h4>Talomallit</h4><ul><li>Inno · Onni · Block</li><li>Evo · Sometalo · Primus</li><li>Paritalot · Kuukkeli</li></ul></div>
+  <div><h4>Palvelut</h4><ul><li>Hinta-arvio</li><li>Talokirja</li><li>Ammattilaisille</li><li>Vienti</li></ul></div>
+  <div><h4>Yritys</h4><ul><li>Miksi Omatalo</li><li>Vastuullisuus</li><li>Tietosuoja</li><li>Evästeasetukset</li></ul></div>
+ </div>
+ <div class="bot"><span>© Omatalo Oy 2026</span><span class="draft-note">Ilmeluonnos 2/3 · ResaHost · kuvat kuvapankista, asiakaskokemukset havainnollistavia</span></div>
+</div></footer>
+<div class="sticky-m"><a class="btn btn-line" href="tel:+358503056190">Soita</a><a class="btn btn-red" href="#hinta-arvio">Hinta-arvio</a></div>
+<script>
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');}));
+let step=1;const steps=[...document.querySelectorAll('.qstep')];
+function go(n){step=n;steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));document.getElementById('stepn').textContent='Vaihe '+n+'/3';document.getElementById('bar').style.width=(n*33.4)+'%';}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(step+1)));
+document.querySelector('[data-done]').addEventListener('click',e=>{e.target.textContent='Kiitos! Hinta-arvio on tulossa.';});
+const fb=document.getElementById('filter');
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fb.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('#grid .m').forEach(m=>m.classList.toggle('hide',f!=='all'&&!m.dataset.t.split(' ').includes(f)));});
+</script>
+</body></html>
